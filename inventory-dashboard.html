@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inventory Management System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+    border-left: 5px solid #2563eb;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.delete {
+    background: #dc2626;
+}
+
+.stock-button {
+    background: #059669;
+    margin: 2px;
+}
+
+.stock-button:hover {
+    background: #047857;
+}
+
+.search {
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+th {
+    background: #dbeafe;
+}
+
+.low {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.normal {
+    color: #059669;
+    font-weight: bold;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Inventory Management System</h1>
+
+<p>Smart Industry Operations Management</p>
+
+</header>
+
+<nav>
+
+<a href="index.html">Main Dashboard</a>
+
+<a href="#overview">Overview</a>
+
+<a href="#add">Add Products</a>
+
+<a href="#inventory">Inventory Records</a>
+
+<a href="#alerts">Stock Alerts</a>
+
+</nav>
+
+<div class="container">
+
+<div class="welcome">
+
+<h2>Inventory Control Dashboard</h2>
+
+<p>Monitor products, stock levels and inventory movements.</p>
+
+</div>
+
+<!-- DASHBOARD STATISTICS -->
+
+<div class="dashboard" id="overview">
+
+<div class="card">
+
+<h3>Total Products</h3>
+
+<h2 id="totalProducts">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Total Stock Units</h3>
+
+<h2 id="totalStock">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Low Stock Products</h3>
+
+<h2 id="lowStock">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Out of Stock</h3>
+
+<h2 id="outStock">0</h2>
+
+</div>
+
+</div>
+
+<!-- ADD PRODUCT -->
+
+<div class="section" id="add">
+
+<h2>Add New Inventory Product</h2>
+
+<form id="inventoryForm">
+
+<div>
+
+<label>Product ID</label>
+
+<input type="text"
+id="productId"
+placeholder="PROD001"
+required>
+
+</div>
+
+<div>
+
+<label>Product Name</label>
+
+<input type="text"
+id="productName"
+placeholder="Steel Sheets"
+required>
+
+</div>
+
+<div>
+
+<label>Category</label>
+
+<select id="category">
+
+<option>Raw Materials</option>
+
+<option>Electronics</option>
+
+<option>Machinery</option>
+
+<option>Tools</option>
+
+<option>Finished Products</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Supplier Name</label>
+
+<input type="text"
+id="supplier"
+placeholder="ABC Suppliers"
+required>
+
+</div>
+
+<div>
+
+<label>Initial Quantity</label>
+
+<input type="number"
+id="quantity"
+min="0"
+required>
+
+</div>
+
+<div>
+
+<label>Minimum Stock Level</label>
+
+<input type="number"
+id="minimum"
+min="0"
+value="10"
+required>
+
+</div>
+
+<div>
+
+<label>Unit Price (₹)</label>
+
+<input type="number"
+id="price"
+min="0"
+step="0.01"
+placeholder="100"
+required>
+
+</div>
+
+<div>
+
+<button type="submit">Add Product</button>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- INVENTORY RECORDS -->
+
+<div class="section" id="inventory">
+
+<h2>Inventory Records</h2>
+
+<input
+type="text"
+id="search"
+class="search"
+placeholder="Search product, ID or supplier..."
+>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Product ID</th>
+
+<th>Product Name</th>
+
+<th>Category</th>
+
+<th>Supplier</th>
+
+<th>Quantity</th>
+
+<th>Minimum Stock</th>
+
+<th>Unit Price</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="inventoryRecords">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- STOCK ALERTS -->
+
+<div class="section" id="alerts">
+
+<h2>Low Stock Alerts</h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Product ID</th>
+
+<th>Product Name</th>
+
+<th>Available Quantity</th>
+
+<th>Minimum Required</th>
+
+<th>Alert</th>
+
+</tr>
+
+</thead>
+
+<tbody id="alertRecords">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>Smart Industry Operations Management System</p>
+
+<p>Inventory Management Module | 2026</p>
+
+</footer>
+
+<script>
+
+// LOAD INVENTORY DATA
+
+let inventory = JSON.parse(
+    localStorage.getItem("inventoryData")
+) || [];
+
+
+// SAVE INVENTORY DATA
+
+function saveInventory() {
+
+    localStorage.setItem(
+        "inventoryData",
+        JSON.stringify(inventory)
+    );
+
+}
+
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    let totalProducts = inventory.length;
+
+    let totalStock = inventory.reduce(
+        (sum, item) => sum + Number(item.quantity), 0
+    );
+
+    let lowStock = inventory.filter(
+        item =>
+            Number(item.quantity) > 0 &&
+            Number(item.quantity) <= Number(item.minimum)
+    ).length;
+
+    let outStock = inventory.filter(
+        item => Number(item.quantity) === 0
+    ).length;
+
+    document.getElementById("totalProducts").textContent =
+        totalProducts;
+
+    document.getElementById("totalStock").textContent =
+        totalStock;
+
+    document.getElementById("lowStock").textContent =
+        lowStock;
+
+    document.getElementById("outStock").textContent =
+        outStock;
+
+}
+
+
+// DISPLAY INVENTORY
+
+function displayInventory(searchText = "") {
+
+    let table = document.getElementById("inventoryRecords");
+
+    table.innerHTML = "";
+
+    inventory.filter(item =>
+
+        item.name.toLowerCase().includes(searchText.toLowerCase()) ||
+
+        item.id.toLowerCase().includes(searchText.toLowerCase()) ||
+
+        item.supplier.toLowerCase().includes(searchText.toLowerCase())
+
+    ).forEach(item => {
+
+        let row = table.insertRow();
+
+        row.insertCell(0).textContent = item.id;
+
+        row.insertCell(1).textContent = item.name;
+
+        row.insertCell(2).textContent = item.category;
+
+        row.insertCell(3).textContent = item.supplier;
+
+        row.insertCell(4).textContent = item.quantity;
+
+        row.insertCell(5).textContent = item.minimum;
+
+        row.insertCell(6).textContent = "₹" + item.price;
+
+        let statusCell = row.insertCell(7);
+
+        if (Number(item.quantity) === 0) {
+
+            statusCell.textContent = "Out of Stock";
+
+            statusCell.className = "low";
+
+        } else if (
+            Number(item.quantity) <= Number(item.minimum)
+        ) {
+
+            statusCell.textContent = "Low Stock";
+
+            statusCell.className = "low";
+
+        } else {
+
+            statusCell.textContent = "Available";
+
+            statusCell.className = "normal";
+
+        }
+
+        let actionCell = row.insertCell(8);
+
+        // STOCK IN BUTTON
+
+        let stockIn = document.createElement("button");
+
+        stockIn.textContent = "Stock +";
+
+        stockIn.className = "stock-button";
+
+        stockIn.onclick = function() {
+
+            let amount = Number(
+                prompt("Enter quantity to add:")
+            );
+
+            if (!Number.isInteger(amount) || amount <= 0) {
+
+                alert("Enter a valid positive whole number.");
+
+                return;
+
+            }
+
+            item.quantity = Number(item.quantity) + amount;
+
+            saveInventory();
+
+            displayInventory(
+                document.getElementById("search").value
+            );
+
+        };
+
+        // STOCK OUT BUTTON
+
+        let stockOut = document.createElement("button");
+
+        stockOut.textContent = "Stock -";
+
+        stockOut.className = "stock-button";
+
+        stockOut.onclick = function() {
+
+            let amount = Number(
+                prompt("Enter quantity to remove:")
+            );
+
+            if (!Number.isInteger(amount) || amount <= 0) {
+
+                alert("Enter a valid positive whole number.");
+
+                return;
+
+            }
+
+            if (amount > Number(item.quantity)) {
+
+                alert("Insufficient stock!");
+
+                return;
+
+            }
+
+            item.quantity = Number(item.quantity) - amount;
+
+            saveInventory();
+
+            displayInventory(
+                document.getElementById("search").value
+            );
+
+        };
+
+        // DELETE BUTTON
+
+        let deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete";
+
+        deleteButton.onclick = function() {
+
+            if (confirm("Delete this product?")) {
+
+                inventory = inventory.filter(
+                    product => product.id !== item.id
+                );
+
+                saveInventory();
+
+                displayInventory(
+                    document.getElementById("search").value
+                );
+
+            }
+
+        };
+
+        actionCell.appendChild(stockIn);
+
+        actionCell.appendChild(stockOut);
+
+        actionCell.appendChild(deleteButton);
+
+    });
+
+    updateDashboard();
+
+    displayAlerts();
+
+}
+
+
+// DISPLAY LOW STOCK ALERTS
+
+function displayAlerts() {
+
+    let table = document.getElementById("alertRecords");
+
+    table.innerHTML = "";
+
+    let alerts = inventory.filter(item =>
+
+        Number(item.quantity) <= Number(item.minimum)
+
+    );
+
+    alerts.forEach(item => {
+
+        let row = table.insertRow();
+
+        row.insertCell(0).textContent = item.id;
+
+        row.insertCell(1).textContent = item.name;
+
+        row.insertCell(2).textContent = item.quantity;
+
+        row.insertCell(3).textContent = item.minimum;
+
+        row.insertCell(4).textContent =
+            Number(item.quantity) === 0
+            ? "OUT OF STOCK"
+            : "REORDER REQUIRED";
+
+        row.cells[4].className = "low";
+
+    });
+
+    if (alerts.length === 0) {
+
+        let row = table.insertRow();
+
+        let cell = row.insertCell(0);
+
+        cell.colSpan = 5;
+
+        cell.textContent = "No stock alerts. All products are sufficiently stocked.";
+
+    }
+
+}
+
+
+// ADD NEW PRODUCT
+
+document.getElementById("inventoryForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let id = document.getElementById("productId").value.trim();
+
+    if (inventory.some(item =>
+        item.id.toLowerCase() === id.toLowerCase()
+    )) {
+
+        alert("Product ID already exists!");
+
+        return;
+
+    }
+
+    let product = {
+
+        id: id,
+
+        name: document.getElementById("productName").value.trim(),
+
+        category: document.getElementById("category").value,
+
+        supplier: document.getElementById("supplier").value.trim(),
+
+        quantity: Number(document.getElementById("quantity").value),
+
+        minimum: Number(document.getElementById("minimum").value),
+
+        price: Number(document.getElementById("price").value)
+
+    };
+
+    inventory.push(product);
+
+    saveInventory();
+
+    displayInventory();
+
+    this.reset();
+
+    document.getElementById("minimum").value = 10;
+
+    alert("Product added successfully!");
+
+});
+
+
+// SEARCH PRODUCTS
+
+document.getElementById("search")
+.addEventListener("input", function() {
+
+    displayInventory(this.value);
+
+});
+
+
+// INITIAL DISPLAY
+
+displayInventory();
+
+</script>
+
+</body>
+</html>
