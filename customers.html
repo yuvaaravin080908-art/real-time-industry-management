@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Management</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container { padding: 30px; }
+
+input, button {
+    padding: 12px;
+    margin: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #14213d;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Customer Relationship Management</h1>
+<p>Manage customers and follow-ups</p>
+</header>
+
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="customers.html">Customers</a>
+<a href="employees.html">Employees</a>
+<a href="supply-chain.html">Supply Chain</a>
+<a href="reports.html">Reports</a>
+</nav>
+
+<div class="container">
+
+<h2>Add Customer</h2>
+
+<input type="text" id="name" placeholder="Customer Name">
+<input type="email" id="email" placeholder="Email Address">
+<input type="tel" id="phone" placeholder="Phone Number">
+
+<button onclick="addCustomer()">Add Customer</button>
+
+<h2>Customer Records</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="customerList"></tbody>
+</table>
+
+</div>
+
+<script>
+let customers = [];
+
+function addCustomer() {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+        alert("Please enter all customer details");
+        return;
+    }
+
+    customers.push({
+        name: name,
+        email: email,
+        phone: phone
+    });
+
+    displayCustomers();
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("phone").value = "";
+}
+
+function displayCustomers() {
+    let list = document.getElementById("customerList");
+    list.innerHTML = "";
+
+    customers.forEach(customer => {
+        list.innerHTML += `
+        <tr>
+        <td>${customer.name}</td>
+        <td>${customer.email}</td>
+        <td>${customer.phone}</td>
+        <td>Active</td>
+        </tr>`;
+    });
+}
+</script>
+
+</body>
+</html>
