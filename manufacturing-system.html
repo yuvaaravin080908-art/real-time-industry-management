@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Production Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 3px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.delete {
+    background: #dc2626;
+}
+
+.complete {
+    background: #059669;
+}
+
+.search {
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+th {
+    background: #dbeafe;
+}
+
+.status {
+    font-weight: bold;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Production Management System</h1>
+    <p>Smart Industry Operations Management</p>
+</header>
+
+<nav>
+    <a href="index.html">Main Dashboard</a>
+    <a href="#overview">Overview</a>
+    <a href="#add">New Production</a>
+    <a href="#records">Production Records</a>
+</nav>
+
+<div class="container">
+
+<div class="welcome">
+    <h2>Manufacturing Operations Dashboard</h2>
+    <p>Plan, monitor and manage industrial production activities.</p>
+</div>
+
+<!-- DASHBOARD STATISTICS -->
+
+<div class="dashboard" id="overview">
+
+    <div class="card">
+        <h3>Total Orders</h3>
+        <h2 id="totalOrders">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Planned Units</h3>
+        <h2 id="plannedUnits">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Completed Orders</h3>
+        <h2 id="completedOrders">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>In Progress</h3>
+        <h2 id="progressOrders">0</h2>
+    </div>
+
+</div>
+
+<!-- ADD PRODUCTION ORDER -->
+
+<div class="section" id="add">
+
+<h2>Create Production Order</h2>
+
+<form id="productionForm">
+
+    <div>
+        <label>Order ID</label>
+        <input type="text" id="orderId"
+        placeholder="ORD001" required>
+    </div>
+
+    <div>
+        <label>Product Name</label>
+        <input type="text" id="productName"
+        placeholder="Electronic Components" required>
+    </div>
+
+    <div>
+        <label>Production Quantity</label>
+        <input type="number" id="quantity"
+        min="1" required>
+    </div>
+
+    <div>
+        <label>Machine Name</label>
+        <select id="machine">
+            <option>Machine A</option>
+            <option>Machine B</option>
+            <option>Machine C</option>
+            <option>Machine D</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Employee Name</label>
+        <input type="text" id="employee"
+        placeholder="Enter employee name" required>
+    </div>
+
+    <div>
+        <label>Start Date</label>
+        <input type="date" id="startDate" required>
+    </div>
+
+    <div>
+        <label>Deadline</label>
+        <input type="date" id="deadline" required>
+    </div>
+
+    <div>
+        <label>Production Status</label>
+        <select id="status">
+            <option>Planned</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+        </select>
+    </div>
+
+    <div>
+        <button type="submit">Create Production Order</button>
+    </div>
+
+</form>
+
+</div>
+
+<!-- PRODUCTION RECORDS -->
+
+<div class="section" id="records">
+
+<h2>Production Records</h2>
+
+<input
+type="text"
+id="search"
+class="search"
+placeholder="Search order, product or employee..."
+>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+    <th>Order ID</th>
+    <th>Product</th>
+    <th>Quantity</th>
+    <th>Machine</th>
+    <th>Employee</th>
+    <th>Start Date</th>
+    <th>Deadline</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="productionRecords"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+    <p>Smart Industry Operations Management System</p>
+    <p>Production Management Module | 2026</p>
+</footer>
+
+<script>
+
+// LOAD PRODUCTION DATA
+
+let production = JSON.parse(
+    localStorage.getItem("productionData")
+) || [];
+
+
+// SAVE DATA
+
+function saveProduction() {
+
+    localStorage.setItem(
+        "productionData",
+        JSON.stringify(production)
+    );
+
+}
+
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    document.getElementById("totalOrders").textContent =
+        production.length;
+
+    let planned = production.reduce(
+        (sum, item) => sum + Number(item.quantity), 0
+    );
+
+    document.getElementById("plannedUnits").textContent =
+        planned;
+
+    document.getElementById("completedOrders").textContent =
+        production.filter(
+            item => item.status === "Completed"
+        ).length;
+
+    document.getElementById("progressOrders").textContent =
+        production.filter(
+            item => item.status === "In Progress"
+        ).length;
+
+}
+
+
+// DISPLAY PRODUCTION RECORDS
+
+function displayProduction(searchText = "") {
+
+    let table = document.getElementById("productionRecords");
+
+    table.innerHTML = "";
+
+    production.filter(item =>
+
+        item.id.toLowerCase().includes(searchText.toLowerCase()) ||
+
+        item.product.toLowerCase().includes(searchText.toLowerCase()) ||
+
+        item.employee.toLowerCase().includes(searchText.toLowerCase())
+
+    ).forEach(item => {
+
+        let row = table.insertRow();
+
+        row.insertCell(0).textContent = item.id;
+
+        row.insertCell(1).textContent = item.product;
+
+        row.insertCell(2).textContent = item.quantity;
+
+        row.insertCell(3).textContent = item.machine;
+
+        row.insertCell(4).textContent = item.employee;
+
+        row.insertCell(5).textContent = item.startDate;
+
+        row.insertCell(6).textContent = item.deadline;
+
+        let statusCell = row.insertCell(7);
+
+        statusCell.textContent = item.status;
+
+        statusCell.className = "status";
+
+        let actionCell = row.insertCell(8);
+
+        // UPDATE STATUS BUTTON
+
+        let updateButton = document.createElement("button");
+
+        updateButton.textContent = "Update Status";
+
+        updateButton.onclick = function() {
+
+            let newStatus = prompt(
+                "Enter status: Planned, In Progress or Completed",
+                item.status
+            );
+
+            if (
+                ["Planned", "In Progress", "Completed"]
+                .includes(newStatus)
+            ) {
+
+                item.status = newStatus;
+
+                saveProduction();
+
+                displayProduction(
+                    document.getElementById("search").value
+                );
+
+            } else if (newStatus !== null) {
+
+                alert("Please enter a valid status.");
+
+            }
+
+        };
+
+        // DELETE BUTTON
+
+        let deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete";
+
+        deleteButton.onclick = function() {
+
+            if (confirm("Delete this production order?")) {
+
+                production = production.filter(
+                    order => order.id !== item.id
+                );
+
+                saveProduction();
+
+                displayProduction(
+                    document.getElementById("search").value
+                );
+
+            }
+
+        };
+
+        actionCell.appendChild(updateButton);
+
+        actionCell.appendChild(deleteButton);
+
+    });
+
+    updateDashboard();
+
+}
+
+
+// CREATE PRODUCTION ORDER
+
+document.getElementById("productionForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let id = document.getElementById("orderId").value.trim();
+
+    if (production.some(item =>
+        item.id.toLowerCase() === id.toLowerCase()
+    )) {
+
+        alert("Order ID already exists!");
+
+        return;
+
+    }
+
+    let startDate = document.getElementById("startDate").value;
+
+    let deadline = document.getElementById("deadline").value;
+
+    if (deadline < startDate) {
+
+        alert("Deadline cannot be earlier than start date.");
+
+        return;
+
+    }
+
+    let order = {
+
+        id: id,
+
+        product: document.getElementById("productName").value.trim(),
+
+        quantity: Number(document.getElementById("quantity").value),
+
+        machine: document.getElementById("machine").value,
+
+        employee: document.getElementById("employee").value.trim(),
+
+        startDate: startDate,
+
+        deadline: deadline,
+
+        status: document.getElementById("status").value
+
+    };
+
+    production.push(order);
+
+    saveProduction();
+
+    displayProduction();
+
+    this.reset();
+
+    alert("Production order created successfully!");
+
+});
+
+
+// SEARCH PRODUCTION ORDERS
+
+document.getElementById("search")
+.addEventListener("input", function() {
+
+    displayProduction(this.value);
+
+});
+
+
+// INITIAL DISPLAY
+
+displayProduction();
+
+</script>
+
+</body>
+</html>
