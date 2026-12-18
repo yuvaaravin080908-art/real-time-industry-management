@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Attendance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Employee Attendance Management</h1>
+<p>Track employee attendance in real time</p>
+</header>
+
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="customers.html">Customers</a>
+<a href="employees.html">Employees</a>
+<a href="supply-chain.html">Supply Chain</a>
+<a href="reports.html">Reports</a>
+</nav>
+
+<main>
+<h2>Employee Check-In / Check-Out</h2>
+
+<input type="text" id="employeeName" placeholder="Employee Name">
+
+<button onclick="checkIn()">Check In</button>
+<button onclick="checkOut()">Check Out</button>
+
+<h2>Attendance Records</h2>
+
+<table>
+<thead>
+<tr>
+<th>Employee</th>
+<th>Check In</th>
+<th>Check Out</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="attendanceList"></tbody>
+</table>
+</main>
+
+<script>
+let attendance = {};
+
+function checkIn() {
+    let name = document.getElementById("employeeName").value.trim();
+
+    if (!name) {
+        alert("Enter employee name");
+        return;
+    }
+
+    if (attendance[name] && attendance[name].status === "Present") {
+        alert("Employee has already checked in.");
+        return;
+    }
+
+    attendance[name] = {
+        checkIn: new Date().toLocaleTimeString(),
+        checkOut: "-",
+        status: "Present"
+    };
+
+    displayAttendance();
+}
+
+function checkOut() {
+    let name = document.getElementById("employeeName").value.trim();
+
+    if (!attendance[name] || attendance[name].status !== "Present") {
+        alert("Please check in first.");
+        return;
+    }
+
+    attendance[name].checkOut = new Date().toLocaleTimeString();
+    attendance[name].status = "Completed";
+
+    displayAttendance();
+}
+
+function displayAttendance() {
+    let list = document.getElementById("attendanceList");
+    list.innerHTML = "";
+
+    for (let name in attendance) {
+        list.innerHTML += `
+        <tr>
+        <td>${name}</td>
+        <td>${attendance[name].checkIn}</td>
+        <td>${attendance[name].checkOut}</td>
+        <td>${attendance[name].status}</td>
+        </tr>`;
+    }
+}
+</script>
+
+</body>
+</html>
