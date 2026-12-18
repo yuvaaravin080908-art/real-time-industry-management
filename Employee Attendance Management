@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Employee Attendance Management</h1>
+
+    <h2>Employee Details</h2>
+
+    <table border="1" cellpadding="12">
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Attendance</th>
+        </tr>
+
+        <tr>
+            <td>EMP001</td>
+            <td>Arun</td>
+            <td>Production</td>
+            <td>Present</td>
+        </tr>
+
+        <tr>
+            <td>EMP002</td>
+            <td>Rahul</td>
+            <td>Quality</td>
+            <td>Absent</td>
+        </tr>
+
+        <tr>
+            <td>EMP003</td>
+            <td>Kumar</td>
+            <td>Management</td>
+            <td>Present</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <a href="index.html">Back to Dashboard</a>
+
+</body>
+</html>
