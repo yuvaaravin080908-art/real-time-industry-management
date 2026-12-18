@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Industry Operations Management System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #0f172a;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* STATISTICS */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 32px;
+}
+
+/* MODULE SECTION */
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #64748b;
+}
+
+/* MODULE CARDS */
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.module-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+    transition: 0.3s;
+    border-top: 5px solid #2563eb;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000020;
+}
+
+.module-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.module-card h3 {
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.module-card p {
+    color: #64748b;
+    line-height: 1.6;
+    min-height: 55px;
+}
+
+.module-count {
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.module-card a {
+    display: inline-block;
+    margin-top: 18px;
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.module-card a:hover {
+    background: #1d4ed8;
+}
+
+/* INFORMATION SECTION */
+
+.info-section {
+    background: white;
+    padding: 25px;
+    margin-top: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.info-section h2 {
+    margin-bottom: 15px;
+}
+
+.info-section p {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 45px;
+}
+
+footer p {
+    margin: 7px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<h1>Smart Industry Operations Management System</h1>
+
+<p>Integrated Digital Platform for Modern Industrial Operations</p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<a href="index.html">Home</a>
+
+<a href="#overview">Overview</a>
+
+<a href="#modules">Modules</a>
+
+<a href="#about">About Project</a>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- WELCOME SECTION -->
+
+<div class="welcome">
+
+<h2>Welcome to the Industry Management Dashboard</h2>
+
+<p>
+This integrated system helps manage important industrial activities
+through six connected management modules. Users can monitor employee
+attendance, supply chains, inventory, production, quality inspections
+and machine maintenance from one central dashboard.
+</p>
+
+</div>
+
+
+<!-- DASHBOARD STATISTICS -->
+
+<div class="dashboard" id="overview">
+
+<div class="stat-card">
+
+<h3>Employee Attendance</h3>
+
+<h2 id="attendanceCount">0</h2>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Supply Records</h3>
+
+<h2 id="supplyCount">0</h2>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Inventory Products</h3>
+
+<h2 id="inventoryCount">0</h2>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Production Orders</h3>
+
+<h2 id="productionCount">0</h2>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Quality Inspections</h3>
+
+<h2 id="qualityCount">0</h2>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Maintenance Requests</h3>
+
+<h2 id="maintenanceCount">0</h2>
+
+</div>
+
+</div>
+
+
+<!-- SIX MAIN MODULES -->
+
+<div id="modules">
+
+<div class="section-title">
+
+<h2>Industry Management Modules</h2>
+
+<p>Select a module to access its management dashboard.</p>
+
+</div>
+
+
+<div class="modules">
+
+
+<!-- MEMBER 1 -->
+
+<div class="module-card">
+
+<div class="module-icon">👨‍💼</div>
+
+<h3>1. Employee Attendance Management</h3>
+
+<p>
+Manage employee details, record daily attendance
+and monitor employee attendance information.
+</p>
+
+<div class="module-count" id="attendanceRecords">
+0 attendance records
+</div>
+
+<a href="employee.html">Open Module</a>
+
+</div>
+
+
+<!-- MEMBER 2 -->
+
+<div class="module-card">
+
+<div class="module-icon">🚚</div>
+
+<h3>2. Supply Chain Management</h3>
+
+<p>
+Manage suppliers, material information,
+deliveries and supply chain activities.
+</p>
+
+<div class="module-count" id="supplyRecords">
+0 supply records
+</div>
+
+<a href="supply-management.html">Open Module</a>
+
+</div>
+
+
+<!-- MEMBER 3 -->
+
+<div class="module-card">
+
+<div class="module-icon">📦</div>
+
+<h3>3. Inventory Management</h3>
+
+<p>
+Track available products, manage stock levels
+and monitor low-stock inventory.
+</p>
+
+<div class="module-count" id="inventoryRecords">
+0 inventory products
+</div>
+
+<a href="inventory-dashboard.html">Open Module</a>
+
+</div>
+
+
+<!-- MEMBER 4 -->
+
+<div class="module-card">
+
+<div class="module-icon">🏭</div>
+
+<h3>4. Production Management</h3>
+
+<p>
+Manage production orders, manufacturing
+activities and production progress.
+</p>
+
+<div class="module-count" id="productionRecords">
+0 production orders
+</div>
+
+<a href="production-management.html">Open Module</a>
+
+</div>
+
+
+<!-- MEMBER 5 -->
+
+<div class="module-card">
+
+<div class="module-icon">🔍</div>
+
+<h3>5. Quality Management</h3>
+
+<p>
+Monitor product inspections, identify defects
+and maintain product quality standards.
+</p>
+
+<div class="module-count" id="qualityRecords">
+0 quality inspections
+</div>
+
+<a href="quality-management.html">Open Module</a>
+
+</div>
+
+
+<!-- MEMBER 6 -->
+
+<div class="module-card">
+
+<div class="module-icon">⚙️</div>
+
+<h3>6. Machine Maintenance Management</h3>
+
+<p>
+Track machine maintenance requests,
+technician activities and repair costs.
+</p>
+
+<div class="module-count" id="maintenanceRecords">
+0 maintenance requests
+</div>
+
+<a href="maintenance-management.html">Open Module</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ABOUT PROJECT -->
+
+<div class="info-section" id="about">
+
+<h2>About This Project</h2>
+
+<p>
+The Smart Industry Operations Management System is designed
+to improve industrial operations through a centralized digital
+management platform.
+
+The project combines six major modules into one prototype.
+Each module focuses on a different industrial activity and
+provides its own dashboard and data management features.
+
+The main objective is to improve operational visibility,
+organize industrial information and demonstrate how digital
+technology can support smart manufacturing.
+</p>
+
+</div>
+
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p><strong>Smart Industry Operations Management System</strong></p>
+
+<p>Six Modules | One Integrated Prototype</p>
+
+<p>College Project | 2026</p>
+
+</footer>
+
+
+<script>
+
+// READ DATA FROM LOCAL STORAGE
+
+function getRecordCount(key) {
+
+    try {
+
+        let data = JSON.parse(
+            localStorage.getItem(key)
+        ) || [];
+
+        return Array.isArray(data) ? data.length : 0;
+
+    }
+
+    catch(error) {
+
+        return 0;
+
+    }
+
+}
+
+
+// UPDATE MAIN DASHBOARD
+
+function updateMainDashboard() {
+
+    let attendance = getRecordCount("attendance");
+
+    let supplies = getRecordCount("supplies");
+
+    let inventory = getRecordCount("inventoryData");
+
+    let production = getRecordCount("productionData");
+
+    let quality = getRecordCount("qualityData");
+
+    let maintenance = getRecordCount("maintenanceData");
+
+
+    // MAIN STATISTICS
+
+    document.getElementById("attendanceCount").textContent =
+        attendance;
+
+    document.getElementById("supplyCount").textContent =
+        supplies;
+
+    document.getElementById("inventoryCount").textContent =
+        inventory;
+
+    document.getElementById("productionCount").textContent =
+        production;
+
+    document.getElementById("qualityCount").textContent =
+        quality;
+
+    document.getElementById("maintenanceCount").textContent =
+        maintenance;
+
+
+    // MODULE RECORD COUNTS
+
+    document.getElementById("attendanceRecords").textContent =
+        attendance + " attendance records";
+
+    document.getElementById("supplyRecords").textContent =
+        supplies + " supply records";
+
+    document.getElementById("inventoryRecords").textContent =
+        inventory + " inventory products";
+
+    document.getElementById("productionRecords").textContent =
+        production + " production orders";
+
+    document.getElementById("qualityRecords").textContent =
+        quality + " quality inspections";
+
+    document.getElementById("maintenanceRecords").textContent =
+        maintenance + " maintenance requests";
+
+}
+
+
+// UPDATE WHEN PAGE OPENS
+
+updateMainDashboard();
+
+
+// UPDATE WHEN USER RETURNS TO DASHBOARD
+
+window.addEventListener("focus", updateMainDashboard);
+
+</script>
+
+</body>
+
+</html>
