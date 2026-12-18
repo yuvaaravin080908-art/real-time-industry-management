@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quality Management System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 3px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.delete {
+    background: #dc2626;
+}
+
+.delete:hover {
+    background: #b91c1c;
+}
+
+.search {
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+th {
+    background: #dbeafe;
+}
+
+.pass {
+    color: #059669;
+    font-weight: bold;
+}
+
+.fail {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Quality Management System</h1>
+
+<p>Smart Industry Operations Management</p>
+
+</header>
+
+<nav>
+
+<a href="index.html">Main Dashboard</a>
+
+<a href="#overview">Overview</a>
+
+<a href="#inspection">New Inspection</a>
+
+<a href="#records">Inspection Records</a>
+
+</nav>
+
+<div class="container">
+
+<div class="welcome">
+
+<h2>Quality Control Dashboard</h2>
+
+<p>Monitor product quality, inspections and manufacturing standards.</p>
+
+</div>
+
+
+<!-- DASHBOARD STATISTICS -->
+
+<div class="dashboard" id="overview">
+
+<div class="card">
+
+<h3>Total Inspections</h3>
+
+<h2 id="totalInspections">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Passed Inspections</h3>
+
+<h2 id="passedInspections">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Failed Inspections</h3>
+
+<h2 id="failedInspections">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Pass Percentage</h3>
+
+<h2 id="passPercentage">0%</h2>
+
+</div>
+
+</div>
+
+
+<!-- NEW INSPECTION FORM -->
+
+<div class="section" id="inspection">
+
+<h2>Create Quality Inspection</h2>
+
+<form id="qualityForm">
+
+<div>
+
+<label>Inspection ID</label>
+
+<input type="text"
+id="inspectionId"
+placeholder="INS001"
+required>
+
+</div>
+
+<div>
+
+<label>Product ID</label>
+
+<input type="text"
+id="productId"
+placeholder="PROD001"
+required>
+
+</div>
+
+<div>
+
+<label>Product Name</label>
+
+<input type="text"
+id="productName"
+placeholder="Steel Components"
+required>
+
+</div>
+
+<div>
+
+<label>Inspector Name</label>
+
+<input type="text"
+id="inspector"
+placeholder="Enter inspector name"
+required>
+
+</div>
+
+<div>
+
+<label>Inspection Date</label>
+
+<input type="date"
+id="inspectionDate"
+required>
+
+</div>
+
+<div>
+
+<label>Inspection Type</label>
+
+<select id="inspectionType">
+
+<option>Visual Inspection</option>
+
+<option>Dimensional Inspection</option>
+
+<option>Functional Testing</option>
+
+<option>Material Testing</option>
+
+<option>Safety Inspection</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Quality Status</label>
+
+<select id="qualityStatus">
+
+<option value="Passed">Passed</option>
+
+<option value="Failed">Failed</option>
+
+<option value="Pending">Pending</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Defect Count</label>
+
+<input type="number"
+id="defects"
+min="0"
+value="0"
+required>
+
+</div>
+
+<div style="grid-column: 1 / -1;">
+
+<label>Inspection Remarks</label>
+
+<textarea
+id="remarks"
+placeholder="Enter inspection observations..."
+></textarea>
+
+</div>
+
+<div>
+
+<button type="submit">
+Submit Inspection
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+<!-- INSPECTION RECORDS -->
+
+<div class="section" id="records">
+
+<h2>Quality Inspection Records</h2>
+
+<input
+type="text"
+id="search"
+class="search"
+placeholder="Search inspection or product..."
+>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Inspection ID</th>
+
+<th>Product ID</th>
+
+<th>Product Name</th>
+
+<th>Inspector</th>
+
+<th>Date</th>
+
+<th>Inspection Type</th>
+
+<th>Status</th>
+
+<th>Defects</th>
+
+<th>Remarks</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="qualityRecords"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- QUALITY REPORT -->
+
+<div class="section">
+
+<h2>Quality Performance Summary</h2>
+
+<p id="qualitySummary">
+No inspections have been recorded yet.
+</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<p>Smart Industry Operations Management System</p>
+
+<p>Quality Management Module | 2026</p>
+
+</footer>
+
+
+<script>
+
+// LOAD QUALITY DATA
+
+let qualityData = JSON.parse(
+    localStorage.getItem("qualityData")
+) || [];
+
+
+// SAVE QUALITY DATA
+
+function saveQuality() {
+
+    localStorage.setItem(
+        "qualityData",
+        JSON.stringify(qualityData)
+    );
+
+}
+
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    let total = qualityData.length;
+
+    let passed = qualityData.filter(
+        item => item.status === "Passed"
+    ).length;
+
+    let failed = qualityData.filter(
+        item => item.status === "Failed"
+    ).length;
+
+    let percentage = total > 0
+        ? ((passed / total) * 100).toFixed(1)
+        : 0;
+
+    document.getElementById("totalInspections").textContent =
+        total;
+
+    document.getElementById("passedInspections").textContent =
+        passed;
+
+    document.getElementById("failedInspections").textContent =
+        failed;
+
+    document.getElementById("passPercentage").textContent =
+        percentage + "%";
+
+    document.getElementById("qualitySummary").textContent =
+        total > 0
+        ? "A total of " + total +
+          " inspections have been completed or recorded. " +
+          passed + " passed, " +
+          failed + " failed, and " +
+          (total - passed - failed) + " are pending."
+        : "No inspections have been recorded yet.";
+
+}
+
+
+// DISPLAY INSPECTION RECORDS
+
+function displayQuality(searchText = "") {
+
+    let table = document.getElementById("qualityRecords");
+
+    table.innerHTML = "";
+
+    qualityData.filter(item =>
+
+        item.id.toLowerCase().includes(searchText.toLowerCase()) ||
+
+        item.productId.toLowerCase().includes(searchText.toLowerCase()) ||
+
+        item.product.toLowerCase().includes(searchText.toLowerCase()) ||
+
+        item.inspector.toLowerCase().includes(searchText.toLowerCase())
+
+    ).forEach(item => {
+
+        let row = table.insertRow();
+
+        row.insertCell(0).textContent = item.id;
+
+        row.insertCell(1).textContent = item.productId;
+
+        row.insertCell(2).textContent = item.product;
+
+        row.insertCell(3).textContent = item.inspector;
+
+        row.insertCell(4).textContent = item.date;
+
+        row.insertCell(5).textContent = item.type;
+
+        let statusCell = row.insertCell(6);
+
+        statusCell.textContent = item.status;
+
+        if (item.status === "Passed") {
+            statusCell.className = "pass";
+        }
+
+        else if (item.status === "Failed") {
+            statusCell.className = "fail";
+        }
+
+        else {
+            statusCell.className = "pending";
+        }
+
+        row.insertCell(7).textContent = item.defects;
+
+        row.insertCell(8).textContent = item.remarks;
+
+        let actionCell = row.insertCell(9);
+
+        let deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete";
+
+        deleteButton.onclick = function() {
+
+            if (confirm("Delete this inspection record?")) {
+
+                qualityData = qualityData.filter(
+                    record => record.id !== item.id
+                );
+
+                saveQuality();
+
+                displayQuality(
+                    document.getElementById("search").value
+                );
+
+            }
+
+        };
+
+        actionCell.appendChild(deleteButton);
+
+    });
+
+    updateDashboard();
+
+}
+
+
+// ADD NEW INSPECTION
+
+document.getElementById("qualityForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let id = document.getElementById("inspectionId")
+        .value.trim();
+
+    let productId = document.getElementById("productId")
+        .value.trim();
+
+    let status = document.getElementById("qualityStatus").value;
+
+    let defects = Number(
+        document.getElementById("defects").value
+    );
+
+    if (qualityData.some(item =>
+        item.id.toLowerCase() === id.toLowerCase()
+    )) {
+
+        alert("Inspection ID already exists!");
+
+        return;
+
+    }
+
+    if (status === "Passed" && defects > 0) {
+
+        alert("A product with defects cannot be marked Passed. Please review the status.");
+
+        return;
+
+    }
+
+    let record = {
+
+        id: id,
+
+        productId: productId,
+
+        product: document.getElementById("productName")
+            .value.trim(),
+
+        inspector: document.getElementById("inspector")
+            .value.trim(),
+
+        date: document.getElementById("inspectionDate")
+            .value,
+
+        type: document.getElementById("inspectionType")
+            .value,
+
+        status: status,
+
+        defects: defects,
+
+        remarks: document.getElementById("remarks")
+            .value.trim()
+
+    };
+
+    qualityData.push(record);
+
+    saveQuality();
+
+    displayQuality();
+
+    this.reset();
+
+    alert("Quality inspection submitted successfully!");
+
+});
+
+
+// SEARCH RECORDS
+
+document.getElementById("search")
+.addEventListener("input", function() {
+
+    displayQuality(this.value);
+
+});
+
+
+// INITIAL DISPLAY
+
+displayQuality();
+
+</script>
+
+</body>
+
+</html>
