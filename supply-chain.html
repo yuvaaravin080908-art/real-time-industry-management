@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supply Chain Management</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container {
+    padding: 30px;
+}
+
+input, select, button {
+    padding: 12px;
+    margin: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #14213d;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Supply Chain Management</h1>
+<p>Track suppliers, orders and deliveries</p>
+</header>
+
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="customers.html">Customers</a>
+<a href="employees.html">Employees</a>
+<a href="supply-chain.html">Supply Chain</a>
+<a href="reports.html">Reports</a>
+</nav>
+
+<div class="container">
+
+<h2>Add New Order</h2>
+
+<input type="text" id="orderId" placeholder="Order ID">
+
+<input type="text" id="supplier" placeholder="Supplier Name">
+
+<input type="date" id="delivery">
+
+<select id="status">
+<option value="Placed">Placed</option>
+<option value="Processing">Processing</option>
+<option value="Dispatched">Dispatched</option>
+<option value="In Transit">In Transit</option>
+<option value="Delivered">Delivered</option>
+</select>
+
+<button onclick="addOrder()">Add Order</button>
+
+<h2>Order Tracking</h2>
+
+<table>
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Supplier</th>
+<th>Expected Delivery</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="orderList"></tbody>
+</table>
+
+</div>
+
+<script>
+
+let orders = [];
+
+function addOrder() {
+
+let id = document.getElementById("orderId").value.trim();
+let supplier = document.getElementById("supplier").value.trim();
+let delivery = document.getElementById("delivery").value;
+let status = document.getElementById("status").value;
+
+if (!id || !supplier || !delivery) {
+    alert("Please enter all order details");
+    return;
+}
+
+orders.push({
+    id,
+    supplier,
+    delivery,
+    status
+});
+
+displayOrders();
+
+document.getElementById("orderId").value = "";
+document.getElementById("supplier").value = "";
+document.getElementById("delivery").value = "";
+
+}
+
+function displayOrders() {
+
+let list = document.getElementById("orderList");
+
+list.innerHTML = "";
+
+orders.forEach(order => {
+
+list.innerHTML += `
+<tr>
+<td>${order.id}</td>
+<td>${order.supplier}</td>
+<td>${order.delivery}</td>
+<td>${order.status}</td>
+</tr>
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
