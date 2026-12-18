@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Machine Maintenance Management</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #1e3a8a;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000012;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 3px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.delete {
+    background: #dc2626;
+}
+
+.delete:hover {
+    background: #b91c1c;
+}
+
+.complete {
+    background: #059669;
+}
+
+.complete:hover {
+    background: #047857;
+}
+
+.search {
+    max-width: 400px;
+    margin-bottom: 15px;
+}
+
+.filter {
+    max-width: 250px;
+    margin-bottom: 15px;
+    margin-left: 10px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+th {
+    background: #dbeafe;
+}
+
+.high {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.medium {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.low {
+    color: #059669;
+    font-weight: bold;
+}
+
+.pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.completed {
+    color: #059669;
+    font-weight: bold;
+}
+
+.progress {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Machine Maintenance Management System</h1>
+
+<p>Smart Industry Operations Management</p>
+
+</header>
+
+<nav>
+
+<a href="index.html">Main Dashboard</a>
+
+<a href="#overview">Overview</a>
+
+<a href="#request">Maintenance Request</a>
+
+<a href="#records">Maintenance Records</a>
+
+</nav>
+
+<div class="container">
+
+<div class="welcome">
+
+<h2>Equipment Maintenance Dashboard</h2>
+
+<p>Monitor industrial machines, maintenance activities and repair operations.</p>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="overview">
+
+<div class="card">
+
+<h3>Total Maintenance Requests</h3>
+
+<h2 id="totalRequests">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Pending Maintenance</h3>
+
+<h2 id="pendingRequests">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>In Progress</h3>
+
+<h2 id="progressRequests">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Completed Maintenance</h3>
+
+<h2 id="completedRequests">0</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Total Maintenance Cost</h3>
+
+<h2 id="totalCost">₹0</h2>
+
+</div>
+
+</div>
+
+
+<!-- MAINTENANCE REQUEST FORM -->
+
+<div class="section" id="request">
+
+<h2>Create Maintenance Request</h2>
+
+<form id="maintenanceForm">
+
+<div>
+
+<label>Request ID</label>
+
+<input type="text"
+id="requestId"
+placeholder="MAIN001"
+required>
+
+</div>
+
+<div>
+
+<label>Machine ID</label>
+
+<input type="text"
+id="machineId"
+placeholder="MACH001"
+required>
+
+</div>
+
+<div>
+
+<label>Machine Name</label>
+
+<input type="text"
+id="machineName"
+placeholder="Industrial Cutting Machine"
+required>
+
+</div>
+
+<div>
+
+<label>Department</label>
+
+<select id="department">
+
+<option>Production</option>
+<option>Manufacturing</option>
+<option>Quality Control</option>
+<option>Packaging</option>
+<option>Warehouse</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Technician Name</label>
+
+<input type="text"
+id="technician"
+placeholder="Enter technician name"
+required>
+
+</div>
+
+<div>
+
+<label>Maintenance Type</label>
+
+<select id="maintenanceType">
+
+<option>Preventive Maintenance</option>
+<option>Corrective Maintenance</option>
+<option>Emergency Repair</option>
+<option>Routine Inspection</option>
+<option>Equipment Replacement</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Priority</label>
+
+<select id="priority">
+
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+<option value="Low">Low</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Maintenance Date</label>
+
+<input type="date"
+id="maintenanceDate"
+required>
+
+</div>
+
+<div>
+
+<label>Estimated Cost (₹)</label>
+
+<input type="number"
+id="maintenanceCost"
+min="0"
+step="0.01"
+placeholder="5000"
+required>
+
+</div>
+
+<div>
+
+<label>Maintenance Status</label>
+
+<select id="maintenanceStatus">
+
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+
+</select>
+
+</div>
+
+<div style="grid-column: 1 / -1;">
+
+<label>Machine Problem / Description</label>
+
+<textarea id="description"
+placeholder="Describe the machine problem or maintenance work..."
+required></textarea>
+
+</div>
+
+<div>
+
+<button type="submit">
+Add Maintenance Request
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+<!-- MAINTENANCE RECORDS -->
+
+<div class="section" id="records">
+
+<h2>Maintenance Records</h2>
+
+<input
+type="text"
+id="search"
+class="search"
+placeholder="Search machine, technician or request ID..."
+>
+
+<select id="statusFilter" class="filter">
+
+<option value="All">All Statuses</option>
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+
+</select>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Request ID</th>
+<th>Machine ID</th>
+<th>Machine Name</th>
+<th>Department</th>
+<th>Technician</th>
+<th>Maintenance Type</th>
+<th>Priority</th>
+<th>Date</th>
+<th>Cost</th>
+<th>Status</th>
+<th>Description</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="maintenanceRecords"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- SUMMARY -->
+
+<div class="section">
+
+<h2>Maintenance Performance Summary</h2>
+
+<p id="maintenanceSummary">
+
+No maintenance requests have been recorded.
+
+</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<p>Smart Industry Operations Management System</p>
+
+<p>Machine Maintenance Module | 2026</p>
+
+</footer>
+
+
+<script>
+
+// LOAD SAVED DATA
+
+let maintenanceData = JSON.parse(
+    localStorage.getItem("maintenanceData")
+) || [];
+
+
+// SAVE DATA
+
+function saveMaintenance() {
+
+    localStorage.setItem(
+        "maintenanceData",
+        JSON.stringify(maintenanceData)
+    );
+
+}
+
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    let total = maintenanceData.length;
+
+    let pending = maintenanceData.filter(
+        item => item.status === "Pending"
+    ).length;
+
+    let progress = maintenanceData.filter(
+        item => item.status === "In Progress"
+    ).length;
+
+    let completed = maintenanceData.filter(
+        item => item.status === "Completed"
+    ).length;
+
+    let cost = maintenanceData.reduce(
+        (sum, item) => sum + Number(item.cost),
+        0
+    );
+
+    document.getElementById("totalRequests").textContent =
+        total;
+
+    document.getElementById("pendingRequests").textContent =
+        pending;
+
+    document.getElementById("progressRequests").textContent =
+        progress;
+
+    document.getElementById("completedRequests").textContent =
+        completed;
+
+    document.getElementById("totalCost").textContent =
+        "₹" + cost.toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+        });
+
+    document.getElementById("maintenanceSummary").textContent =
+        total > 0
+        ? "There are " + total +
+          " maintenance requests. " +
+          pending + " are pending, " +
+          progress + " are in progress, and " +
+          completed + " have been completed."
+        : "No maintenance requests have been recorded.";
+
+}
+
+
+// DISPLAY MAINTENANCE RECORDS
+
+function displayMaintenance() {
+
+    let table = document.getElementById("maintenanceRecords");
+
+    table.innerHTML = "";
+
+    let searchText =
+        document.getElementById("search").value.toLowerCase();
+
+    let filterStatus =
+        document.getElementById("statusFilter").value;
+
+    let filteredData = maintenanceData.filter(item => {
+
+        let matchesSearch =
+            item.id.toLowerCase().includes(searchText) ||
+            item.machineId.toLowerCase().includes(searchText) ||
+            item.machine.toLowerCase().includes(searchText) ||
+            item.technician.toLowerCase().includes(searchText);
+
+        let matchesStatus =
+            filterStatus === "All" ||
+            item.status === filterStatus;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    filteredData.forEach(item => {
+
+        let row = table.insertRow();
+
+        row.insertCell(0).textContent = item.id;
+
+        row.insertCell(1).textContent = item.machineId;
+
+        row.insertCell(2).textContent = item.machine;
+
+        row.insertCell(3).textContent = item.department;
+
+        row.insertCell(4).textContent = item.technician;
+
+        row.insertCell(5).textContent = item.type;
+
+        let priorityCell = row.insertCell(6);
+
+        priorityCell.textContent = item.priority;
+
+        priorityCell.className =
+            item.priority.toLowerCase();
+
+        row.insertCell(7).textContent = item.date;
+
+        row.insertCell(8).textContent =
+            "₹" + Number(item.cost).toLocaleString("en-IN");
+
+        let statusCell = row.insertCell(9);
+
+        statusCell.textContent = item.status;
+
+        if (item.status === "Completed") {
+            statusCell.className = "completed";
+        }
+
+        else if (item.status === "In Progress") {
+            statusCell.className = "progress";
+        }
+
+        else {
+            statusCell.className = "pending";
+        }
+
+        row.insertCell(10).textContent = item.description;
+
+        let actionCell = row.insertCell(11);
+
+        let updateButton = document.createElement("button");
+
+        updateButton.textContent = "Update Status";
+
+        updateButton.onclick = function() {
+
+            let newStatus = prompt(
+                "Enter new status:\nPending\nIn Progress\nCompleted",
+                item.status
+            );
+
+            if (newStatus === null) return;
+
+            let allowedStatuses = [
+                "Pending",
+                "In Progress",
+                "Completed"
+            ];
+
+            let matchedStatus = allowedStatuses.find(
+                status => status.toLowerCase() === newStatus.trim().toLowerCase()
+            );
+
+            if (!matchedStatus) {
+
+                alert("Please enter Pending, In Progress or Completed.");
+
+                return;
+
+            }
+
+            item.status = matchedStatus;
+
+            saveMaintenance();
+
+            displayMaintenance();
+
+        };
+
+        actionCell.appendChild(updateButton);
+
+        let deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete";
+
+        deleteButton.onclick = function() {
+
+            if (confirm("Are you sure you want to delete this request?")) {
+
+                maintenanceData = maintenanceData.filter(
+                    record => record.id !== item.id
+                );
+
+                saveMaintenance();
+
+                displayMaintenance();
+
+            }
+
+        };
+
+        actionCell.appendChild(deleteButton);
+
+    });
+
+    updateDashboard();
+
+}
+
+
+// ADD MAINTENANCE REQUEST
+
+document.getElementById("maintenanceForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let id = document.getElementById("requestId")
+        .value.trim();
+
+    let machineId = document.getElementById("machineId")
+        .value.trim();
+
+    let cost = Number(
+        document.getElementById("maintenanceCost").value
+    );
+
+    if (maintenanceData.some(item =>
+        item.id.toLowerCase() === id.toLowerCase()
+    )) {
+
+        alert("Request ID already exists!");
+
+        return;
+
+    }
+
+    if (!Number.isFinite(cost) || cost < 0) {
+
+        alert("Please enter a valid maintenance cost.");
+
+        return;
+
+    }
+
+    let record = {
+
+        id: id,
+
+        machineId: machineId,
+
+        machine: document.getElementById("machineName")
+            .value.trim(),
+
+        department: document.getElementById("department")
+            .value,
+
+        technician: document.getElementById("technician")
+            .value.trim(),
+
+        type: document.getElementById("maintenanceType")
+            .value,
+
+        priority: document.getElementById("priority")
+            .value,
+
+        date: document.getElementById("maintenanceDate")
+            .value,
+
+        cost: cost,
+
+        status: document.getElementById("maintenanceStatus")
+            .value,
+
+        description: document.getElementById("description")
+            .value.trim()
+
+    };
+
+    maintenanceData.push(record);
+
+    saveMaintenance();
+
+    displayMaintenance();
+
+    this.reset();
+
+    alert("Maintenance request added successfully!");
+
+});
+
+
+// SEARCH
+
+document.getElementById("search")
+.addEventListener("input", displayMaintenance);
+
+
+// FILTER
+
+document.getElementById("statusFilter")
+.addEventListener("change", displayMaintenance);
+
+
+// INITIAL DISPLAY
+
+displayMaintenance();
+
+</script>
+
+</body>
+
+</html>
