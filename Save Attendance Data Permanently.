@@ -1,0 +1,44 @@
+<script>
+
+function displayRecords() {
+    let records = JSON.parse(localStorage.getItem("attendance")) || [];
+
+    let table = document.getElementById("records");
+    table.innerHTML = "";
+
+    records.forEach(record => {
+        let row = table.insertRow();
+
+        row.insertCell(0).textContent = record.id;
+        row.insertCell(1).textContent = record.name;
+        row.insertCell(2).textContent = record.department;
+        row.insertCell(3).textContent = record.status;
+    });
+}
+
+document.getElementById("attendanceForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let record = {
+        id: document.getElementById("empid").value,
+        name: document.getElementById("name").value,
+        department: document.getElementById("department").value,
+        status: document.getElementById("status").value
+    };
+
+    let records = JSON.parse(localStorage.getItem("attendance")) || [];
+
+    records.push(record);
+
+    localStorage.setItem("attendance", JSON.stringify(records));
+
+    displayRecords();
+
+    this.reset();
+
+});
+
+displayRecords();
+
+</script>
