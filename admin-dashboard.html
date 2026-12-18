@@ -1,0 +1,257 @@
+<div class="welcome">
+  <!-- USER PROFILE SECTION -->
+
+<div class="profile-section">
+
+    <div class="profile-details">
+
+        <div class="profile-icon">👤</div>
+
+        <div>
+            <h3 id="userName">Welcome User</h3>
+
+            <p id="userDepartment">
+                Department: Not Available
+            </p>
+
+            <p id="currentDate"></p>
+
+        </div>
+
+    </div>
+
+    <div class="profile-actions">
+
+        <button onclick="refreshDashboard()">
+            🔄 Refresh Dashboard
+        </button>
+
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+
+    </div>
+/* USER PROFILE SECTION */
+
+.profile-section {
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 12px;
+
+    margin-bottom: 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    box-shadow: 0 3px 10px #00000012;
+
+}
+
+.profile-details {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+.profile-icon {
+
+    width: 60px;
+
+    height: 60px;
+
+    background: #dbeafe;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 30px;
+
+}
+
+.profile-details h3 {
+
+    color: #172554;
+
+    margin-bottom: 7px;
+
+}
+
+.profile-details p {
+
+    color: #64748b;
+
+    margin-top: 5px;
+
+}
+
+.profile-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+.profile-actions button {
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #2563eb;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+.profile-actions .logout-btn {
+
+    background: #dc2626;
+
+}
+
+.profile-actions .logout-btn:hover {
+
+    background: #b91c1c;
+
+}
+
+.profile-actions button:hover {
+
+    opacity: 0.9;
+
+}
+
+@media(max-width: 600px) {
+
+    .profile-section {
+
+        align-items: flex-start;
+
+    }
+
+    .profile-actions {
+
+        width: 100%;
+
+    }
+
+    .profile-actions button {
+
+        flex: 1;
+
+    }
+
+}
+  // CHECK LOGIN SESSION
+
+function checkLoginSession() {
+
+    let session = JSON.parse(
+        sessionStorage.getItem("industrySession")
+    );
+
+    if (!session) {
+
+        alert("Please login to access the dashboard.");
+
+        window.location.href = "login.html";
+
+        return;
+
+    }
+
+    document.getElementById("userName").textContent =
+        "Welcome, " + session.name;
+
+    document.getElementById("userDepartment").textContent =
+        "Department: " + session.department;
+
+    showCurrentDate();
+
+}
+
+
+// DISPLAY CURRENT DATE AND TIME
+
+function showCurrentDate() {
+
+    let now = new Date();
+
+    let formattedDate = now.toLocaleString("en-IN", {
+
+        dateStyle: "full",
+
+        timeStyle: "medium"
+
+    });
+
+    document.getElementById("currentDate").textContent =
+        "Date and Time: " + formattedDate;
+
+}
+
+
+// REFRESH DASHBOARD
+
+function refreshDashboard() {
+
+    updateMainDashboard();
+
+    showCurrentDate();
+
+    alert("Dashboard updated successfully!");
+
+}
+
+
+// LOGOUT FUNCTION
+
+function logout() {
+
+    let confirmation = confirm(
+        "Are you sure you want to logout?"
+    );
+
+    if (confirmation) {
+
+        sessionStorage.removeItem("industrySession");
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+
+// CHECK SESSION WHEN PAGE OPENS
+
+checkLoginSession();
+</div>
